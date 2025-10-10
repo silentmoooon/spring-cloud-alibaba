@@ -16,36 +16,19 @@
 
 package com.alibaba.cloud.nacos.configdata;
 
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import com.alibaba.cloud.nacos.*;
+import com.alibaba.cloud.nacos.utils.*;
+import org.apache.commons.logging.*;
+import org.springframework.boot.bootstrap.*;
+import org.springframework.boot.context.config.*;
+import org.springframework.boot.context.properties.bind.*;
+import org.springframework.boot.logging.*;
+import org.springframework.core.*;
 
-import com.alibaba.cloud.nacos.NacosConfigManager;
-import com.alibaba.cloud.nacos.NacosConfigProperties;
-import com.alibaba.cloud.nacos.NacosPropertiesPrefixer;
-import com.alibaba.cloud.nacos.utils.StringUtils;
-import org.apache.commons.logging.Log;
+import java.net.*;
+import java.util.*;
 
-import org.springframework.boot.BootstrapRegistry.InstanceSupplier;
-import org.springframework.boot.ConfigurableBootstrapContext;
-import org.springframework.boot.context.config.ConfigDataLocation;
-import org.springframework.boot.context.config.ConfigDataLocationNotFoundException;
-import org.springframework.boot.context.config.ConfigDataLocationResolver;
-import org.springframework.boot.context.config.ConfigDataLocationResolverContext;
-import org.springframework.boot.context.config.ConfigDataResource;
-import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
-import org.springframework.boot.context.config.Profiles;
-import org.springframework.boot.context.properties.bind.BindHandler;
-import org.springframework.boot.context.properties.bind.Bindable;
-import org.springframework.boot.context.properties.bind.Binder;
-import org.springframework.boot.logging.DeferredLogFactory;
-import org.springframework.core.Ordered;
-
-import static com.alibaba.cloud.nacos.configdata.NacosConfigDataResource.NacosItemConfig;
+import static com.alibaba.cloud.nacos.configdata.NacosConfigDataResource.*;
 
 /**
  * Implementation of {@link ConfigDataLocationResolver}, load Nacos
@@ -151,7 +134,7 @@ public class NacosConfigDataLocationResolver
 				.getBootstrapContext();
 
 		bootstrapContext.registerIfAbsent(NacosConfigProperties.class,
-				InstanceSupplier.of(properties));
+				BootstrapRegistry.InstanceSupplier.of(properties));
 
 		registerConfigManager(properties, bootstrapContext);
 
@@ -199,7 +182,7 @@ public class NacosConfigDataLocationResolver
 			ConfigurableBootstrapContext bootstrapContext) {
 		if (!bootstrapContext.isRegistered(NacosConfigManager.class)) {
 			bootstrapContext.register(NacosConfigManager.class,
-					InstanceSupplier.of(NacosConfigManager.getInstance(properties)));
+					BootstrapRegistry.InstanceSupplier.of(NacosConfigManager.getInstance(properties)));
 		}
 	}
 

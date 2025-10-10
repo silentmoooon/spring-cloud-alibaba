@@ -18,7 +18,7 @@
     <description>Spring Cloud Alibaba Dependencies</description>
 
     <properties>
-        <revision>2025.0.0.0-preview</revision>
+        <revision>2025.1.0.0-M1</revision>
         <sentinel.version>1.8.9-preview</sentinel.version>
         <nacos.client.version>3.0.3</nacos.client.version>
         <seata.version>2.5.0</seata.version>
@@ -30,8 +30,8 @@
         <shedlock.version>5.10.0</shedlock.version>
         <schedulerx.worker.version>1.13.1</schedulerx.worker.version>
 
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
 
         <!-- Maven Plugin Versions -->
         <maven-source-plugin.version>3.2.1</maven-source-plugin.version>
@@ -204,7 +204,7 @@
             </dependency>
 
             <!-- Own dependencies  -->
-            <dependency>
+           <!-- <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-alibaba-sentinel-datasource</artifactId>
                 <version>${revision}</version>
@@ -215,7 +215,7 @@
                 <version>${revision}</version>
             </dependency>
 
-            <!-- Own dependencies - Starters -->
+            &lt;!&ndash; Own dependencies - Starters &ndash;&gt;
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
@@ -233,7 +233,7 @@
                 <artifactId>spring-cloud-starter-alibaba-seata</artifactId>
                 <version>${revision}</version>
             </dependency>
-
+-->
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-alibaba-nacos-config</artifactId>
@@ -252,7 +252,7 @@
                 <version>${revision}</version>
             </dependency>
 
-            <dependency>
+            <!--<dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-starter-stream-rocketmq</artifactId>
                 <version>${revision}</version>
@@ -268,7 +268,7 @@
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-starter-alibaba-sidecar</artifactId>
                 <version>${revision}</version>
-            </dependency>
+            </dependency>-->
 
             <dependency>
                 <groupId>com.alibaba.cloud</groupId>
@@ -276,11 +276,11 @@
                 <version>${revision}</version>
             </dependency>
 
-            <dependency>
+           <!-- <dependency>
                 <groupId>com.alibaba.cloud</groupId>
                 <artifactId>spring-cloud-starter-alibaba-schedulerx</artifactId>
                 <version>${revision}</version>
-            </dependency>
+            </dependency>-->
 
             <dependency>
                 <groupId>com.alibaba</groupId>

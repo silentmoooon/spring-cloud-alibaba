@@ -16,28 +16,20 @@
 
 package com.alibaba.cloud.nacos.configdata;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
-import com.alibaba.cloud.nacos.NacosConfigProperties;
-import com.alibaba.cloud.nacos.NacosPropertiesPrefixer;
-import com.alibaba.nacos.api.config.ConfigService;
+import com.alibaba.cloud.nacos.*;
+import com.alibaba.nacos.api.config.*;
 import org.assertj.core.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentMatchers;
-import org.mockito.Mockito;
+import org.junit.jupiter.api.*;
+import org.mockito.*;
+import org.springframework.boot.bootstrap.*;
+import org.springframework.boot.context.config.*;
+import org.springframework.boot.context.properties.bind.*;
+import org.springframework.boot.logging.*;
+import org.springframework.mock.env.*;
 
-import org.springframework.boot.ConfigurableBootstrapContext;
-import org.springframework.boot.context.config.ConfigDataLocation;
-import org.springframework.boot.context.config.ConfigDataLocationResolverContext;
-import org.springframework.boot.context.config.Profiles;
-import org.springframework.boot.context.properties.bind.Binder;
-import org.springframework.boot.logging.DeferredLogs;
-import org.springframework.mock.env.MockEnvironment;
+import java.util.*;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.*;
 
 /**
  * NacosConfigDataLocationResolver Tester.

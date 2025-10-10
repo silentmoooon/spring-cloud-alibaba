@@ -16,20 +16,14 @@
 
 package com.alibaba.cloud.nacos.endpoint;
 
-import com.alibaba.cloud.nacos.ConditionalOnNacosDiscoveryEnabled;
-import com.alibaba.cloud.nacos.NacosDiscoveryProperties;
-import com.alibaba.cloud.nacos.NacosServiceManager;
-import com.alibaba.cloud.nacos.discovery.actuate.health.NacosDiscoveryHealthIndicator;
-
-import org.springframework.boot.actuate.autoconfigure.endpoint.condition.ConditionalOnAvailableEndpoint;
-import org.springframework.boot.actuate.autoconfigure.health.ConditionalOnEnabledHealthIndicator;
-import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
-import org.springframework.boot.actuate.health.HealthIndicator;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import com.alibaba.cloud.nacos.*;
+import com.alibaba.cloud.nacos.discovery.actuate.health.*;
+import org.springframework.boot.actuate.autoconfigure.endpoint.condition.*;
+import org.springframework.boot.actuate.endpoint.annotation.*;
+import org.springframework.boot.autoconfigure.condition.*;
+import org.springframework.boot.health.autoconfigure.contributor.*;
+import org.springframework.boot.health.contributor.*;
+import org.springframework.context.annotation.*;
 
 /**
  * The AutoConfiguration class for Nacos Discovery's Endpoints.
