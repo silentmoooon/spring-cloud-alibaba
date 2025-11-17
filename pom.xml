@@ -80,13 +80,13 @@
 
     <properties>
         <!-- Project revision -->
-        <revision>2025.1.0.0-M1</revision>
+        <revision>2025.1.0.0-RC1</revision>
 
         <!-- Spring Cloud -->
-<spring.cloud.version>2025.1.0-M3</spring.cloud.version>
+<spring.cloud.version>2025.1.0-RC1</spring.cloud.version>
 
         <!-- Spring Boot -->
-        <spring-boot.version>4.0.0-M3</spring-boot.version>
+        <spring-boot.version>4.0.0-RC2</spring-boot.version>
 
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
