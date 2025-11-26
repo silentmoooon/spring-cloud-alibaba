@@ -68,11 +68,11 @@ public class NacosServiceRegistryAutoConfiguration {
 
 	@Bean
 	@ConditionalOnBean(AutoServiceRegistrationProperties.class)
-	public NacosAutoServiceRegistration nacosAutoServiceRegistration(
-			NacosServiceRegistry registry,
+	public NacosAutoServiceRegistration nacosAutoServiceRegistration(ApplicationContext context,
+                                                                     NacosServiceRegistry registry,
 			AutoServiceRegistrationProperties autoServiceRegistrationProperties,
 			NacosRegistration registration) {
-		return new NacosAutoServiceRegistration(registry,
+		return new NacosAutoServiceRegistration(context,registry,
 				autoServiceRegistrationProperties, registration);
 	}
 
